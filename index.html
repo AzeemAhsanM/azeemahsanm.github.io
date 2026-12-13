@@ -15,11 +15,18 @@
 <!--  NAV  -->
 <nav id="main-nav">
   <a href="#hero" class="nav-logo">Azeem Ahsan</a>
-  <ul class="nav-links">
+  <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle Menu">
+    <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#about">About</a></li>
-    <li><a href="#experience">Work Experience</a></li>
-    <li><a href="#skills">Tech Stack</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Tech Stack</a></li>
+    <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -37,14 +44,14 @@
     <p class="hero-typewriter">
       <span id="tw-text"></span><span class="cursor"></span>
     </p>
-<div class="hero-cta">
-    <a href="Azeem_Ahsan.pdf" download="Azeem_Ahsan_CV.pdf" class="btn btn-primary">
+    <div class="hero-cta">
+      <a href="Azeem_Ahsan_CV.pdf" download="Azeem_Ahsan_CV.pdf" class="btn btn-primary">
         Download CV →
-    </a>
-    <a href="#contact" class="btn btn-ghost">
+      </a>
+      <a href="#contact" class="btn btn-ghost">
         Get In Touch
-    </a>
-</div>
+      </a>
+    </div>
   </div>
   <div class="hero-scroll-hint">
     <span class="scroll-line"></span>
@@ -56,14 +63,13 @@
 
 <!-- ABOUT -->
 <section id="about">
-  
   <div class="reveal">
     <p class="section-label">About</p>
     <h2 class="section-title">Azeem Ahsan<br><em>Software Developer.</em></h2>
     
     <div class="reveal reveal-delay-2" style="margin-top: 2rem;">
       <p class="about-bio">
-        I'm Azeem Ahsan — a software developer and backend engineer based in Kerala, India, with a BSc in Computer Science from Farook College, University of Calicut. I build scalable APIs, backend systems, and full-stack web applications using Python, Django, FastAPI, and React.
+        I'm Azeem Ahsan — a Software Developer currently pursuing a Master's in Software Engineering at Universiti Putra Malaysia. I specialize in building scalable backend systems, REST APIs, and data-driven applications using Python, Django, FastAPI, and PostgreSQL, with a strong interest in cloud technologies, software security, and distributed systems.
       </p>
       <div class="tag-list">
         <span class="tag">Python</span>
@@ -71,12 +77,12 @@
         <span class="tag">Django</span>
         <span class="tag">Flask</span>
         <span class="tag">React.js</span>
-        <span class="tag">REST APIs</span>
+        <span class="tag">TypeScript</span>
         <span class="tag">PostgreSQL</span>
         <span class="tag">MongoDB</span>
-        <span class="tag">AWS Lambda</span>
-        <span class="tag">Git</span>
-        <span class="tag">LLM Integration</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Docker</span>
+        <span class="tag">LLMs &amp; RAG</span>
       </div>
     </div>
   </div>
@@ -86,7 +92,8 @@
       <div class="image-frame-border"></div>
       <img src="Azeem portrait.png" alt="Azeem Ahsan" class="about-profile-img">
     </div>
-  </div> </section>
+  </div>
+</section>
 
 <div class="divider"></div>
 
@@ -100,18 +107,16 @@
 
     <div class="exp-card reveal reveal-delay-1">
       <div class="exp-meta">
-        <div class="exp-period">Sep 2025 — May 2026</div>
+        <div class="exp-period">Sep 2025 — Aug 2026</div>
         <div class="exp-company">UCPro</div>
         <div class="exp-role">Software Developer</div>
       </div>
       <div class="exp-body">
         <ul class="exp-points">
-          <li>Developed backend modules for a Loan Management System using Django, PostgreSQL, and SQL, improving workflow efficiency across 5+ modules..</li>
-          <li>Integrated repayment scheduling logic with date calculations and Built reporting features including loan summaries, repayment tracking, and overdue detection using Django ORM annotations and query optimizations.</li>
-          <li>Optimised SQL queries and backend logic, reducing API response times by ~25–30% in production.</li>
-          <li>Architected an AI-powered Location Intelligence microservice using Python, FastAPI, PostgreSQL, spaCy NER, and Gemini AI.</li>
-          <li>Built a news ingestion pipeline with RSS feeds, duplicate detection, location filtering, and AI-based impact scoring for real-estate intelligence.</li>
+          <li>Architected an AI-powered Location Intelligence microservice (Python, FastAPI, PostgreSQL, spaCy NER) that converts unstructured news data into structured, scored insights for real-estate decision-making.</li>
+          <li>Built an end-to-end data pipeline with RSS ingestion, duplicate detection, location filtering, and AI-based impact scoring, turning raw data into an automated analytics workflow.</li>
           <li>Implemented scheduled background processing and REST APIs with APScheduler and FastAPI, delivering scalable, database-backed location insights.</li>
+          <li>Developed backend modules for a Loan Management System (Django, PostgreSQL, SQL) across 5+ modules; optimized SQL queries and backend logic, reducing API response times by ~25–30% in production.</li>
         </ul>
       </div>
     </div>
@@ -125,7 +130,7 @@
       <div class="exp-body">
         <ul class="exp-points">
           <li>Built responsive front-end components using HTML, CSS, and JavaScript, improving page load speed and visitor experience.</li>
-          <li>Collaborated with the marketing team to redesign content workflows, reducing turnaround time for website updates.</li>
+          <li>Collaborated with the marketing team to streamline content workflows, reducing turnaround time for website updates.</li>
         </ul>
       </div>
     </div>
@@ -135,22 +140,45 @@
 
 <div class="divider"></div>
 
-<section id="skills" class="skills-section">
-    <div class="stack-header">
-    <div class="reveal">
-      <p class="section-label">Tech Stack</p>
-      <h2 class="section-title">What I<br><em>build with.</em></h2>
-    </div>
+<!--  EDUCATION -->
+<section id="education">
+  <div class="reveal">
+    <p class="section-label">Education</p>
+    <h2 class="section-title">Academic<br><em>background.</em></h2>
   </div>
-        <div id="skills-grid" class="skills-grid"></div>
-    </section>
+  <div class="exp-list">
 
+    <div class="exp-card reveal reveal-delay-1">
+      <div class="exp-meta">
+        <div class="exp-period">2026 — 2028</div>
+        <div class="exp-company">Universiti Putra Malaysia</div>
+        <div class="exp-role">Selangor, Malaysia</div>
+      </div>
+      <div class="exp-body">
+        <h3 class="edu-degree">Master of Software Engineering</h3>
+        <p class="edu-desc">Focusing on software architecture, software design, software security, SDLC and project management.</p>
+      </div>
+    </div>
+
+    <div class="exp-card reveal reveal-delay-2">
+      <div class="exp-meta">
+        <div class="exp-period">2022 — 2025</div>
+        <div class="exp-company">Farook College (Autonomous)</div>
+        <div class="exp-role">University of Calicut · Kozhikode, Kerala</div>
+      </div>
+      <div class="exp-body">
+        <h3 class="edu-degree">Bachelor of Science in Computer Science</h3>
+        <p class="edu-desc">Core coursework in data structures, algorithms, database management systems, and programming languages.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 <div class="divider"></div>
 
 <!--  PROJECTS  -->
 <section id="projects">
-
   <div class="projects-intro reveal">
     <p class="section-label">Projects</p>
     <h2 class="section-title">Things I've<br><em>shipped.</em></h2>
@@ -166,20 +194,19 @@
     <div class="project-sticky">
       <div class="project-showcase">
         <div class="project-showcase-inner sentinels">
-          
           <div class="ps-content">
-            <span class="ps-badge">🔥 Live on Chrome Web Store · 150+ downloads</span>
+            <span class="ps-badge">🔥 Live on Chrome Web Store · 1400+ downloads</span>
             <h3 class="ps-title">Sentinels<br>AI Firewall</h3>
             <p class="ps-desc">
-              A Chrome extension that detects and redacts sensitive credentials — API keys, tokens, passwords — in real time before they reach AI assistants like ChatGPT or Claude .
+              A Chrome extension that detects and redacts sensitive credentials — API keys, tokens, passwords — in real time before they reach AI assistants like ChatGPT or Claude.
             </p>
             <div class="ps-links">
-              <a href="https://sentinels-p4ks.vercel.app" class="ps-link ps-link-primary">View on Chrome Web Store →</a>
+              <a href="https://sentinels-p4ks.vercel.app" target="_blank" class="ps-link ps-link-primary">View on Chrome Web Store →</a>
             </div>
-          </div> <div class="ps-visual-frame">
+          </div>
+          <div class="ps-visual-frame">
             <img src="SENTINELS_SCREENSHOT.png" alt="Sentinels UI Screenshot" class="ps-mockup-img">
           </div>
-
         </div>
       </div>
     </div>
@@ -189,7 +216,6 @@
     <div class="project-sticky">
       <div class="project-showcase">
         <div class="project-showcase-inner wealthfy">
-          
           <div class="ps-content">
             <span class="ps-badge">✅ Live App</span>
             <h3 class="ps-title">WealthFy</h3>
@@ -197,16 +223,89 @@
               A full-stack personal finance app with a FastAPI backend and React frontend, using async programming to handle concurrent LLM and API requests. Features a Gemini-powered AI chatbot that analyses financial data and delivers real-time insights.
             </p>
             <div class="ps-links">
-              <a href="https://wealthfy.onrender.com" class="ps-link ps-link-primary">View Live App →</a>
-              <a href="https://github.com/AzeemAhsanM/Personal-Finance-AI" class="ps-link ps-link-ghost">GitHub →</a>
+              <a href="https://wealthfy.onrender.com" target="_blank" class="ps-link ps-link-primary">View Live App →</a>
+              <a href="https://github.com/AzeemAhsanM/Personal-Finance-AI" target="_blank" class="ps-link ps-link-ghost">GitHub →</a>
             </div>
-          </div> <div class="ps-visual-frame">
+          </div>
+          <div class="ps-visual-frame">
             <img src="WEALTHFY_SCREENSHOT.png" alt="WealthFy UI Screenshot" class="ps-mockup-img">
           </div>
-
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!--  SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="stack-header">
+    <div class="reveal">
+      <p class="section-label">Tech Stack</p>
+      <h2 class="section-title">What I<br><em>build with.</em></h2>
+    </div>
+  </div>
+  <div id="skills-grid" class="skills-grid"></div>
+</section>
+
+<div class="divider"></div>
+
+<!--  CERTIFICATIONS -->
+<section id="certifications">
+  <div class="reveal">
+    <p class="section-label">Certifications</p>
+    <h2 class="section-title">Verified<br><em>credentials.</em></h2>
+  </div>
+
+  <div class="cert-grid">
+    <!-- 1. MongoDB -->
+    <a href="https://learn.mongodb.com/c/9eepLbNhQ6qA-m8LSLHsOA" target="_blank" rel="noopener noreferrer" class="cert-card reveal reveal-delay-1">
+      <div class="cert-img-wrap">
+        <img src="certificates/MongoDB.jpg" alt="MongoDB GenAI Developer Certificate" class="cert-img">
+      </div>
+      <div class="cert-info">
+        <span class="cert-issuer">MongoDB · Oct 2026</span>
+        <h3 class="cert-title">MongoDB GenAI Developer</h3>
+        <span class="cert-verify">Verify Credential ↗</span>
+      </div>
+    </a>
+
+    <!-- 2. Coursera / DeepLearning.AI -->
+    <a href="https://www.coursera.org/verify/O4EBBGXZL3FI" target="_blank" rel="noopener noreferrer" class="cert-card reveal reveal-delay-2">
+      <div class="cert-img-wrap">
+        <img src="certificates/coursera.jpg" alt="Generative AI for Software Development Certificate" class="cert-img">
+      </div>
+      <div class="cert-info">
+        <span class="cert-issuer">Coursera · DeepLearning.AI · Sep 2025</span>
+        <h3 class="cert-title">Introduction to Generative AI for Software Development</h3>
+        <span class="cert-verify">Verify Credential ↗</span>
+      </div>
+    </a>
+
+    <!-- 3. Claude Academy -->
+    <a href="https://academy.claude.com/verify/2bdbc24c6f5c9325caf130bd1dd94186" target="_blank" rel="noopener noreferrer" class="cert-card reveal reveal-delay-3">
+      <div class="cert-img-wrap">
+        <img src="certificates/claude cert.png" alt="Claude Code 101 Certificate" class="cert-img">
+      </div>
+      <div class="cert-info">
+        <span class="cert-issuer">Claude Academy · Oct 2026</span>
+        <h3 class="cert-title">Claude Code 101</h3>
+        <span class="cert-verify">Verify Credential ↗</span>
+      </div>
+    </a>
+
+    <!-- 4. Udemy -->
+    <a href="https://www.udemy.com/certificate/UC-f01b7280-386e-4302-9213-fa97d7d5cdd7/" target="_blank" rel="noopener noreferrer" class="cert-card reveal reveal-delay-4">
+      <div class="cert-img-wrap">
+        <img src="certificates/udemy.jpg" alt="The Complete Python Bootcamp Certificate" class="cert-img">
+      </div>
+      <div class="cert-info">
+        <span class="cert-issuer">Udemy · Aug 2024</span>
+        <h3 class="cert-title">The Complete Python Bootcamp From Zero to Hero in Python</h3>
+        <span class="cert-verify">Verify Credential ↗</span>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -216,7 +315,7 @@
     <p class="section-label">Let's talk</p>
     <h2 class="section-title">Open to<br><em>new roles.</em></h2>
     <p class="section-body">
-      I'm actively looking for backend, full-stack, or Python developer positions. If you're hiring or building something interesting, I'd love to connect.
+      Based in Malaysia and actively looking for backend, full-stack, or Python developer positions. If you're hiring or building something interesting, I'd love to connect.
     </p>
     <a href="mailto:azeemahsanm@gmail.com" class="btn btn-accent" style="margin: 0 auto; display: inline-flex;">
       Say Hello →
@@ -234,7 +333,7 @@
         <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         azeemahsanm@gmail.com
       </a>
-      <a href="https://wa.me/+917012261776" target="_blank" class="contact-link">
+      <a href="https://wa.me/917012261776" target="_blank" class="contact-link">
         <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="display: inline-block; vertical-align: middle;">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.703 1.456h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
         </svg>
