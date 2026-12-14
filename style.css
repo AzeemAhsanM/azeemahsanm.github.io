@@ -265,7 +265,7 @@ section { padding: 7rem 4rem; }
 
 .project-scroll-section {
   position: relative;
-  height: 200vh;
+  height: 140vh;
 }
 .project-sticky {
   position: sticky;
@@ -284,7 +284,7 @@ section { padding: 7rem 4rem; }
   border-radius: 20px;
   overflow: hidden;
   will-change: transform, border-radius;
-  transition: box-shadow .3s;
+  transition: transform .12s linear, border-radius .12s linear, box-shadow .3s;
   box-shadow: 0 24px 64px rgba(0,0,0,.14);
 }
 .project-showcase:hover { box-shadow: 0 32px 80px rgba(0,0,0,.2); }
@@ -654,7 +654,18 @@ section { padding: 7rem 4rem; }
   .projects-intro { padding: 0 1.6rem 2.5rem; }
   .project-dots { display: none; }
 
-  .project-showcase { width: 92%; }
+  #projects { padding: 4.5rem 0; }
+  .project-scroll-section {
+    height: auto;
+    margin: 0 1.6rem 1.5rem;
+  }
+  .project-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+    overflow: visible;
+  }
+  .project-showcase { width: 100%; }
   .project-showcase-inner { 
     flex-direction: column !important; 
     padding: 2.2rem 1.6rem; 

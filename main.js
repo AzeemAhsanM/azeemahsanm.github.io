@@ -66,6 +66,7 @@ function initProjectScroll() {
   if (!sections.length) return;
 
   function lerp(a, b, t) { return a + (b - a) * t; }
+  let scrollFrame = null;
 
   function ease(t) {
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -73,6 +74,17 @@ function initProjectScroll() {
 
   function onScroll() {
     const isMobile = window.innerWidth <= 900;
+
+    if (isMobile) {
+      sections.forEach(section => {
+        const showcase = section.querySelector('.project-showcase');
+        if (showcase) {
+          showcase.style.transform = '';
+          showcase.style.borderRadius = '';
+        }
+      });
+      return;
+    }
 
     sections.forEach((section, si) => {
       const showcase = section.querySelector('.project-showcase');
@@ -83,24 +95,24 @@ function initProjectScroll() {
       const vHeight   = window.innerHeight;
 
       const scrolled  = -rect.top; 
-      const total     = sHeight - vHeight;
+      const total     = Math.max(1, sHeight - vHeight);
       const progress  = Math.max(0, Math.min(1, scrolled / total));
 
       let scale, radius;
-      const minScale = isMobile ? 0.92 : 0.72;
-      const maxScale = isMobile ? 1.0  : 1.06;
+      const minScale = 0.88;
+      const maxScale = 1.02;
 
       if (progress < 0.3) {
         const t = ease(progress / 0.3);
         scale  = lerp(minScale, maxScale, t);   
-        radius = lerp(20, isMobile ? 12 : 0, t);
+        radius = lerp(20, 0, t);
       } else if (progress < 0.4) {
         scale  = maxScale;                 
-        radius = isMobile ? 12 : 0;
+        radius = 0;
       } else {
         const t = ease((progress - 0.4) / 0.4);
         scale  = lerp(maxScale, minScale, t);  
-        radius = lerp(isMobile ? 12 : 0, 20, t);
+        radius = lerp(0, 20, t);
       }
 
       showcase.style.transform    = `scale(${scale})`;
@@ -112,8 +124,16 @@ function initProjectScroll() {
     });
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
+  function scheduleScrollUpdate() {
+    if (scrollFrame !== null) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = null;
+      onScroll();
+    });
+  }
+
+  window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+  window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
   onScroll();
 }
 
